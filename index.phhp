@@ -1,0 +1,66 @@
+<?php
+require_once __DIR__ . '/config/i18n.php';
+require_once __DIR__ . '/config/servicios_data.php';
+?>
+<!DOCTYPE html>
+<html lang="<?= htmlspecialchars($lang) ?>">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LEGAL EVOLUTION S.A. | <?= $lang === 'es' ? 'Firma Corporativa en Ecuador' : 'Corporate Advisory Firm in Ecuador' ?></title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="topbar">
+    <div class="container" style="display:flex; justify-content:space-between; align-items:center;">
+        <strong>LEGAL EVOLUTION S.A.</strong>
+        <nav>
+            <a href="/servicios.php?lang=<?= htmlspecialchars($lang) ?>"><?= $lang === 'es' ? 'Servicios' : 'Services' ?></a> ·
+            <a href="/contacto.php?lang=<?= htmlspecialchars($lang) ?>"><?= $lang === 'es' ? 'Contacto y Agenda' : 'Contact & Scheduling' ?></a> ·
+            <a href="?lang=es">ES</a> | <a href="?lang=en">EN</a>
+        </nav>
+    </div>
+</header>
+
+<section style="background:#0b1f3a; color:#fff; padding:3.5rem 1rem; border-bottom:4px solid #c59b27;">
+    <div class="container">
+        <h1><?= $lang === 'es' ? 'Solidez profesional y acompañamiento estratégico en Ecuador' : 'Professional strength and strategic advisory in Ecuador' ?></h1>
+        <p style="max-width:680px; color:#e2e8f0;">
+            <?= $lang === 'es'
+                ? 'Acompañamos a empresas, inversionistas, emprendedores y personas naturales en auditoría, tributación, finanzas, cumplimiento y servicios corporativos desde Guayaquil hacia todo el país.'
+                : 'We support corporations, investors, entrepreneurs, and individuals across Ecuador in audit, tax, finance, compliance, and corporate services from Guayaquil.' ?>
+        </p>
+        <div style="display:flex; gap:1rem; flex-wrap:wrap; margin-top:1.5rem;">
+            <a href="/contacto.php?lang=<?= htmlspecialchars($lang) ?>" class="btn-dorado" style="text-decoration:none;">
+                <?= $lang === 'es' ? 'Solicitar reunión' : 'Request a meeting' ?>
+            </a>
+            <a href="https://wa.me/593967800445" target="_blank" rel="noopener" style="color:#c59b27; align-self:center; font-weight:700;">
+                WhatsApp: +593 96 780 0445
+            </a>
+        </div>
+    </div>
+</section>
+
+<main class="container">
+    <h2><?= $lang === 'es' ? 'Servicios Destacados' : 'Featured Services' ?></h2>
+    <ul>
+        <?php foreach ($catalogo_servicios as $slug => $item): ?>
+            <li>
+                <a href="/servicio.php?slug=<?= urlencode($slug) ?>&lang=<?= htmlspecialchars($lang) ?>">
+                    <strong><?= htmlspecialchars($item[$lang]['titulo']) ?></strong>
+                </a> — <?= htmlspecialchars($item[$lang]['resumen']) ?>
+            </li>
+        <?php endforeach; ?>
+    </ul>
+
+    <h2><?= $lang === 'es' ? 'Sectores y Clientes' : 'Sectors & Clients' ?></h2>
+    <p><?= $lang === 'es' ? 'Empresas · Inversionistas · Emprendedores · Personas naturales (Cobertura Nacional – Ecuador)' : 'Corporations · Investors · Entrepreneurs · Individuals (Nationwide Coverage – Ecuador)' ?></p>
+</main>
+
+<footer style="background:#0b1f3a; color:#cbd5e1; padding:1.5rem 1rem; margin-top:3rem; font-size:.9rem;">
+    <div class="container">
+        LEGAL EVOLUTION S.A. · Guayaquil, Ecuador · Lun–Vie 09:00–17:00 (America/Guayaquil) · info@legal-evolution.com
+    </div>
+</footer>
+</body>
+</html>
