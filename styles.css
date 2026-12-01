@@ -1,0 +1,17 @@
+:root {
+    --azul-marino: #0b1f3a;
+    --dorado: #c59b27;
+    --fondo: #f8f9fb;
+    --texto: #1e293b;
+}
+body { font-family: system-ui, sans-serif; background: var(--fondo); color: var(--texto); margin: 0; }
+.topbar { background: var(--azul-marino); color: #fff; padding: 1rem 0; border-bottom: 3px solid var(--dorado); }
+.topbar a { color: var(--dorado); text-decoration: none; font-weight: 600; }
+.container { max-width: 960px; margin: 0 auto; padding: 1rem; }
+.form-corporativo { display: grid; gap: 1rem; background: #fff; padding: 1.5rem; border-radius: 6px; border: 1px solid #e2e8f0; }
+.form-corporativo label { display: flex; flex-direction: column; gap: .35rem; font-weight: 600; }
+.form-corporativo input, .form-corporativo select, .form-corporativo textarea { padding: .6rem; border: 1px solid #cbd5e1; border-radius: 4px; }
+.btn-dorado { background: var(--azul-marino); color: #fff; border: 2px solid var(--dorado); padding: .75rem 1.25rem; font-weight: 700; cursor: pointer; }
+.alerta-exito { background: #ecfdf5; border-left: 4px solid #059669; padding: 1rem; margin-bottom: 1rem; }
+.alerta-error { background: #fef2f2; border-left: 4px solid #dc2626; padding: 1rem; margin-bottom: 1rem; }
+.aviso-legal { font-size: .9rem; color: #475569; }
