@@ -1,0 +1,412 @@
+<DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LEGAL EVOLUTION S.A. | Servicios Legales y Empresariales en Ecuador</title>
+    <meta name="description" content="Firmas de abogados especializada en auditoría, tributación, asesoría empresarial y cumplimiento normativo. Guayaquil, Ecuador.">
+    
+    <!-- Estilos básicos integrados -->
+    <style>
+        :root {
+            --azul-marino: #0A2342;
+            --dorado: #D4AF37;
+            --blanco: #FFFFFF;
+            --gris-claro: #F5F5F5;
+            --gris-texto: #333333;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            color: var(--gris-texto);
+            line-height: 1.6;
+        }
+        
+        /* Cabecera y Navegación */
+        header {
+            background-color: var(--azul-marino);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+        }
+        
+        .logo {
+            color: var(--blanco);
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+        
+        .logo span {
+            color: var(--dorado);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+        
+        nav a {
+            color: var(--blanco);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        nav a:hover {
+            color: var(--dorado);
+        }
+        
+        .idiomas a {
+            color: var(--blanco);
+            text-decoration: none;
+            margin-left: 0.5rem;
+            padding: 0.3rem 0.6rem;
+            border-radius: 4px;
+        }
+        
+        .idiomas a.activo {
+            background-color: var(--dorado);
+            color: var(--azul-marino);
+        }
+        
+        /* Sección Hero / Portada */
+        .hero {
+            background: linear-gradient(rgba(10, 35, 66, 0.92), rgba(10, 35, 66, 0.85)), url('images/fondo-institucional.jpg') center/cover no-repeat;
+            color: var(--blanco);
+            padding: 6rem 2rem;
+            text-align: center;
+        }
+        
+        .hero-contenido {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .hero h1 {
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+        }
+        
+        .hero h1 span {
+            color: var(--dorado);
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+        
+        .boton {
+            display: inline-block;
+            padding: 0.9rem 2.2rem;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            margin: 0.5rem;
+        }
+        
+        .boton-dorado {
+            background-color: var(--dorado);
+            color: var(--azul-marino);
+        }
+        
+        .boton-dorado:hover {
+            background-color: #b8962e;
+        }
+        
+        .boton-transparente {
+            border: 2px solid var(--dorado);
+            color: var(--dorado);
+            background: transparent;
+        }
+        
+        .boton-transparente:hover {
+            background-color: var(--dorado);
+            color: var(--azul-marino);
+        }
+        
+        /* Secciones generales */
+        section {
+            padding: 4.5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .seccion-titulo {
+            text-align: center;
+            color: var(--azul-marino);
+            font-size: 2rem;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+        
+        .seccion-titulo::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 3px;
+            background-color: var(--dorado);
+            margin: 0.8rem auto 0;
+        }
+        
+        /* Servicios */
+        .servicios-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .servicio-card {
+            background-color: var(--gris-claro);
+            padding: 2rem;
+            border-radius: 8px;
+            border-top: 4px solid var(--dorado);
+            transition: transform 0.3s ease;
+        }
+        
+        .servicio-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .servicio-card h3 {
+            color: var(--azul-marino);
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+        
+        /* Contacto */
+        .contacto {
+            background-color: var(--gris-claro);
+            max-width: 100%;
+        }
+        
+        .contacto-contenido {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+        
+        .contacto-info h3 {
+            color: var(--azul-marino);
+            margin-bottom: 1.2rem;
+        }
+        
+        .contacto-info p {
+            margin-bottom: 0.8rem;
+        }
+        
+        .contacto-info a {
+            color: var(--azul-marino);
+            text-decoration: none;
+        }
+        
+        .contacto-info a:hover {
+            color: var(--dorado);
+        }
+        
+        .formulario {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        
+        .formulario input,
+        .formulario select,
+        .formulario textarea {
+            width: 100%;
+            padding: 0.9rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+        
+        .formulario button {
+            background-color: var(--azul-marino);
+            color: var(--blanco);
+            border: none;
+            cursor: pointer;
+        }
+        
+        .formulario button:hover {
+            background-color: #0c2d55;
+        }
+        
+        /* Pie de página */
+        footer {
+            background-color: var(--azul-marino);
+            color: var(--blanco);
+            text-align: center;
+            padding: 2rem;
+            font-size: 0.9rem;
+        }
+        
+        footer p {
+            margin-bottom: 0.5rem;
+            opacity: 0.8;
+        }
+        
+        /* Responsive — Móviles */
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 1rem;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .contacto-contenido {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Cabecera y Navegación -->
+    <header>
+        <div class="nav-container">
+            <div class="logo">LEGAL <span>EVOLUTION</span> S.A.</div>
+            
+            <nav>
+                <ul>
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="#servicios">Servicios</a></li>
+                    <li><a href="#equipo">Equipo</a></li>
+                    <li><a href="#publicaciones">Publicaciones</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
+                </ul>
+            </nav>
+            
+            <div class="idiomas">
+                <a href="index.html" class="activo">ES</a>
+                <a href="en/index.html">EN</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Sección Principal / Portada -->
+    <section class="hero" id="inicio">
+        <div class="hero-contenido">
+            <h1>Soluciones Jurídicas para el <span>Mundo Empresarial</span></h1>
+            <p>Acompañamos a empresas y personas naturales con servicios legales, de auditoría, tributación y gestión de riesgos. Confianza, solidez y compromiso desde Guayaquil, Ecuador.</p>
+            <a href="#contacto" class="boton boton-dorado">Solicitar Asesoría</a>
+            <a href="https://wa.me/593967800445" target="_blank" class="boton boton-transparente">WhatsApp: +593 96 780 0445</a>
+        </div>
+    </section>
+
+    <!-- Sección de Servicios -->
+    <section id="servicios">
+        <h2 class="seccion-titulo">Nuestros Servicios</h2>
+        
+        <div class="servicios-grid">
+            <div class="servicio-card">
+                <h3> Auditoría y Aseguramiento</h3>
+                <p>Revisión de estados financieros, cumplimiento normativo y diagnósticos para fortalecer la transparencia y confianza de su organización.</p>
+            </div>
+            
+            <div class="servicio-card">
+                <h3> Tributación y Contabilidad</h3>
+                <p>Planificación fiscal, declaraciones impositivas, contabilidad general y asesoría permanente en materia tributaria ecuatoriana.</p>
+            </div>
+            
+            <div class="servicio-card">
+                <h3> Asesoría Empresarial y Financiera</h3>
+                <p>Dirección estratégica, estructuración de negocios, análisis financiero y acompañamiento en toma de decisiones.</p>
+            </div>
+            
+            <div class="servicio-card">
+                <h3> Cumplimiento y Gestión de Riesgos</h3>
+                <p>Programas de cumplimiento normativo (compliance), prevención de delitos y gestión integral de riesgos corporativos.</p>
+            </div>
+            
+            <div class="servicio-card">
+                <h3> Servicios Corporativos</h3>
+                <p>Constitución de empresas, reformas estatutarias, gestiones societarias y soporte legal continuo a su organización.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Contacto -->
+    <section class="contacto" id="contacto">
+        <h2 class="seccion-titulo">Contáctenos</h2>
+        
+        <div class="contacto-contenido">
+            <div class="contacto-info">
+                <h3>Información de Contacto</h3>
+                <p><strong> Ubicación:</strong> Guayaquil, Ecuador</p>
+                <p><strong> Correo:</strong> <a href="mailto:info@legal-evolution.com">info@legal-evolution.com</a></p>
+                <p><strong> WhatsApp:</strong> <a href="https://wa.me/593967800445" target="_blank">+593 96 780 0445</a></p>
+                <p><strong> Horario:</strong> Lunes a viernes, 09:00 — 17:00 (hora Ecuador)</p>
+                <p><strong> Reuniones:</strong> Presenciales en Guayaquil o por videollamada. Duración aproximada: 45 minutos.</p>
+                <br>
+                <p style="font-size: 0.9rem; color: #666;">Las solicitudes de reunión serán revisadas y confirmadas por nuestro equipo.</p>
+            </div>
+            
+            <div>
+                <form class="formulario" action="#" method="POST">
+                    <h3>Envíenos un mensaje</h3>
+                    
+                    <input type="text" name="nombre" placeholder="Su nombre completo" required>
+                    <input type="email" name="correo" placeholder="Su correo electrónico" required>
+                    
+                    <select name="servicio" required>
+                        <option value="">Seleccione un servicio de interés</option>
+                        <option value="auditoria">Auditoría y Aseguramiento</option>
+                        <option value="tributacion">Tributación y Contabilidad</option>
+                        <option value="asesoria">Asesoría Empresarial y Financiera</option>
+                        <option value="cumplimiento">Cumplimiento y Gestión de Riesgos</option>
+                        <option value="corporativos">Servicios Corporativos</option>
+                        <option value="otro">Otro / General</option>
+                    </select>
+                    
+                    <textarea name="mensaje" rows="5" placeholder="Describa brevemente su consulta..." required></textarea>
+                    
+                    <label style="font-size: 0.85rem; margin: 0.5rem 0; display: block;">
+                        <input type="checkbox" required> He leído y acepto el tratamiento de mis datos personales conforme a la política de privacidad.
+                    </label>
+                    
+                    <button type="submit" class="boton boton-dorado">Enviar Solicitud</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pie de página -->
+    <footer>
+        <p><strong>LEGAL EVOLUTION S.A.</strong> — Servicios Legales, Empresariales y de Consultoría</p>
+        <p>Guayaquil, Ecuador | info@legal-evolution.com</p>
+        <p>&copy; 2026 LEGAL EVOLUTION S.A. Todos los derechos reservados.</p>
+    </footer>
+
+<body>
+<html>
+Pagina de inicio - Version inicial 
