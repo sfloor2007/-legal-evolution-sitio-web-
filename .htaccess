@@ -1,0 +1,7 @@
+RewriteEngine On
+RewriteCond %{HTTPS} !=on
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# URLs limpias ES / EN
+RewriteRule ^es/contacto/?$ contacto.php?lang=es [L,QSA]
+RewriteRule ^en/contact/?$ contacto.php?lang=en [L,QSA]
